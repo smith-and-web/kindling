@@ -67,7 +67,7 @@
     "@tauri-apps/cli": "^2.11.5",
     "@testing-library/svelte": "^5.3.1",
     "@vitest/coverage-v8": "^4.1.0",
-    "@wdio/cli": "^9.25.0",
+    "@wdio/cli": "^10.2.0",
     "axe-core": "^4.13.0",
     "conventional-changelog-cli": "^5.0.0",
     "conventional-commits-parser": "^6.2.1",
