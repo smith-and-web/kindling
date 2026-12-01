@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 
 This changelog is automatically generated from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.4.1](https://github.com/smith-and-web/kindling/compare/v1.4.0...v1.4.1) (2026-12-01)
+
+### Bug Fixes
+
+* **startup:** kindling now continues loading if the system webview never reports that it has drawn the first screen. If you are stuck on “Starting kindling…” and cannot reach the updater, download the new installer from the [v1.4.1 release page](https://github.com/smith-and-web/kindling/releases/tag/v1.4.1) ([#405](https://github.com/smith-and-web/kindling/issues/405), [#468](https://github.com/smith-and-web/kindling/pull/468)).
+
+### Developer Changes
+
+* **linux:** restored Linux CI builds that include the development MCP plugin and aligned end-to-end builds with the release configuration ([#469](https://github.com/smith-and-web/kindling/pull/469)).
+
 ## [1.4.0](https://github.com/smith-and-web/kindling/compare/v1.3.1...v1.4.0) (2026-11-09)
 
 ### Features
