@@ -29,6 +29,7 @@ mod lock;
 mod manuscript;
 mod novelwriter_sync;
 mod reference_copy;
+mod sample_copy;
 mod sample_project;
 mod sample_revisions;
 mod screenplay_project;

@@ -18,9 +18,28 @@ const BUNDLED_TEMPLATES: &[&str] = &[
     include_str!("../../templates/seven-point.json"),
 ];
 
+/// Korean copies of `BUNDLED_TEMPLATES`, same ids and shape, in the same order.
+const BUNDLED_TEMPLATES_KO: &[&str] = &[
+    include_str!("../../templates/ko/save-the-cat.json"),
+    include_str!("../../templates/ko/three-act-structure.json"),
+    include_str!("../../templates/ko/heros-journey.json"),
+    include_str!("../../templates/ko/story-circle.json"),
+    include_str!("../../templates/ko/seven-point.json"),
+];
+
+#[cfg(test)]
 fn load_bundled_templates() -> Vec<StoryTemplate> {
-    BUNDLED_TEMPLATES
-        .iter()
+    load_bundled_templates_for("en")
+}
+
+// shortcut: only ko has translated templates; other locales read English until they add a set.
+fn load_bundled_templates_for(locale: &str) -> Vec<StoryTemplate> {
+    let set = if locale == "ko" {
+        BUNDLED_TEMPLATES_KO
+    } else {
+        BUNDLED_TEMPLATES
+    };
+    set.iter()
         .filter_map(|json| {
             let mut t: StoryTemplate = serde_json::from_str(json).ok()?;
             t.bundled = true;
@@ -30,8 +49,8 @@ fn load_bundled_templates() -> Vec<StoryTemplate> {
 }
 
 #[tauri::command]
-pub async fn get_bundled_templates() -> Result<Vec<StoryTemplate>, String> {
-    Ok(load_bundled_templates())
+pub async fn get_bundled_templates(app: tauri::AppHandle) -> Result<Vec<StoryTemplate>, String> {
+    Ok(load_bundled_templates_for(crate::menu::menu_locale(&app)))
 }
 
 #[tauri::command]
@@ -366,6 +385,26 @@ mod tests {
             assert!(!t.structure.is_empty());
             assert!(!t.project_types.is_empty());
         }
+    }
+
+    #[test]
+    fn test_korean_templates_mirror_english() {
+        let en = load_bundled_templates();
+        let ko = load_bundled_templates_for("ko");
+        assert_eq!(en.len(), ko.len());
+        for (e, k) in en.iter().zip(&ko) {
+            assert_eq!(e.id, k.id);
+            assert_eq!(e.project_types, k.project_types);
+            assert_ne!(e.name, k.name, "{} is not translated", e.id);
+            assert_eq!(e.structure.len(), k.structure.len(), "{}", e.id);
+            for (ep, kp) in e.structure.iter().zip(&k.structure) {
+                assert_eq!(ep.children.len(), kp.children.len(), "{}", e.id);
+                for (ec, kc) in ep.children.iter().zip(&kp.children) {
+                    assert_eq!(ec.scenes.len(), kc.scenes.len(), "{}", e.id);
+                }
+            }
+        }
+        assert_eq!(load_bundled_templates_for("fr")[0].name, "Save the Cat");
     }
 
     #[test]

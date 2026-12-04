@@ -206,7 +206,7 @@ describe("reference fixture rendering", () => {
     render(Onboarding);
     expect(screen.queryByText("Chapter 1: The Beginning")).toBeNull();
     expect(screen.getByText("The Letter")).toBeTruthy();
-    expect(sampleSource).toMatch(/Chapter::new\(project.id, "The Letter"/);
+    expect(sampleSource).toMatch(/Chapter::new\(project.id, t\("The Letter"\)/);
   });
 });
 
