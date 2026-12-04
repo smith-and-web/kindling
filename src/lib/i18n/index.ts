@@ -25,6 +25,7 @@ export const LOCALES = {
   en: { languages: ["en"] },
   es: { languages: ["es"] },
   fr: { languages: ["fr"] },
+  ko: { languages: ["ko"] },
   "pt-BR": { languages: ["pt"] },
   ru: { languages: ["ru"] },
   "zh-CN": { languages: ["zh"] },
@@ -44,6 +45,7 @@ export const LANGUAGE_NAMES: Record<Locale, string> = {
   ru: "Русский",
   de: "Deutsch",
   fr: "Français",
+  ko: "한국어",
 };
 
 /** localStorage key for the writer's interface-language choice, next to `kindling:theme`. */

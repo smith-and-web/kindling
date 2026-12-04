@@ -71,6 +71,36 @@ pub const EN: MenuStrings = MenuStrings {
     quick_start: "Quick Start",
 };
 
+pub const KO: MenuStrings = MenuStrings {
+    file: "파일",
+    new_project: "새 프로젝트",
+    editorial_open: "검토본 또는 검토 의견 파일 열기…",
+    editorial_project: "원고 검토…",
+    import: "가져오기",
+    import_longform: "Longform(색인 또는 보관소…)",
+    import_novelwriter: "novelWriter(프로젝트 폴더)",
+    export: "내보내기…",
+    close_project: "프로젝트 닫기",
+    settings: "설정…",
+    quit: "kindling 종료",
+    edit: "편집",
+    find: "장면에서 찾기…",
+    find_replace: "찾기 및 바꾸기…",
+    find_project: "프로젝트에서 찾기 및 바꾸기…",
+    view: "보기",
+    toggle_sidebar: "사이드바 보기/가리기",
+    toggle_references: "참고 자료 창 보기/가리기",
+    sync: "원본에서 동기화",
+    window: "윈도우",
+    minimize: "최소화",
+    maximize: "확대/축소",
+    help: "도움말",
+    about: "kindling 정보…",
+    send_feedback: "피드백 보내기…",
+    command_palette: "명령창…",
+    quick_start: "빠른 시작",
+};
+
 pub const ZH_CN: MenuStrings = MenuStrings {
     file: "文件",
     new_project: "新建项目",
@@ -259,6 +289,7 @@ const LOCALES: &[(&str, &[&str], &MenuStrings)] = &[
     ("en", &["en"], &EN),
     ("es", &["es"], &ES),
     ("fr", &["fr"], &FR),
+    ("ko", &["ko"], &KO),
     ("pt-BR", &["pt"], &PT_BR),
     ("ru", &["ru"], &RU),
     ("zh-CN", &["zh"], &ZH_CN),
@@ -311,7 +342,7 @@ fn pick_locale(
 }
 
 /// Native menu copy follows the interface language: the writer's choice, else the system's.
-fn menu_locale(app: &AppHandle<Wry>) -> &'static str {
+pub(crate) fn menu_locale(app: &AppHandle<Wry>) -> &'static str {
     pick_locale(
         crate::language::chosen(app),
         std::env::var("KINDLING_LOCALE").ok(),

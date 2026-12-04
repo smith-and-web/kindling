@@ -41,6 +41,7 @@ it("offers the system default and every shipped language by its own name", () =>
     ["de", "Deutsch"],
     ["es", "Español"],
     ["fr", "Français"],
+    ["ko", "한국어"],
     ["pt-BR", "Português (Brasil)"],
     ["ru", "Русский"],
     ["zh-CN", "简体中文"],
