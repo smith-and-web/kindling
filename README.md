@@ -436,6 +436,7 @@ kindling's interface is translated, and native speakers are warmly welcome to ma
 | Русский            | `ru`    | [`locales/ru`](src/lib/i18n/locales/ru)       |
 | Deutsch            | `de`    | [`locales/de`](src/lib/i18n/locales/de)       |
 | Français           | `fr`    | [`locales/fr`](src/lib/i18n/locales/fr)       |
+| 한국어             | `ko`    | [`locales/ko`](src/lib/i18n/locales/ko)       |
 
 - **Improve a language:** the catalogs are plain TypeScript files of `key: "text"` pairs, grouped by part of the app. Edit the text and open a pull request, keeping every `{placeholder}` intact. The [interface glossary](docs/i18n-glossary.md) records how each language renders core terms like _beat_, _scene_ and _reference_, so changes there keep the whole app consistent.
 - **Not comfortable with pull requests?** [Open an issue](https://github.com/smith-and-web/kindling/issues/new?template=bug_report.yml) or post in [Discussions](https://github.com/smith-and-web/kindling/discussions) with a screenshot and the wording you'd suggest.
