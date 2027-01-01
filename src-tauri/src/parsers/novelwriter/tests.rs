@@ -624,3 +624,17 @@ fn every_novel_root_and_every_heading_in_a_document_is_imported() {
     db::initialize_schema(&target).unwrap();
     insert_novelwriter(&target, &parsed).unwrap();
 }
+#[test]
+fn documents_with_a_byte_order_mark_read_like_those_without() {
+    let text = "+++\nname = \"Arrival\"\nhandle = \"0123456789abc\"\n+++\n### Arrival\n\nHello.\n";
+    let plain = read_document(text).unwrap();
+    let marked = read_document(&format!("\u{feff}{text}")).unwrap();
+    assert_eq!(marked.metadata, plain.metadata);
+    assert_eq!(marked.body, plain.body);
+    assert_eq!(
+        read_document("\u{feff}%%~name: old\n%%~hash: old\n### Old\nText")
+            .unwrap()
+            .body,
+        "### Old\nText"
+    );
+}
