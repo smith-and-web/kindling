@@ -239,6 +239,8 @@ pub fn write_document(item: &NwItem, body: &str) -> String {
     out
 }
 pub fn read_document(text: &str) -> Result<NwDocument, NovelWriterError> {
+    // A byte order mark from a Windows editor would hide the header from the checks below.
+    let text = text.strip_prefix('\u{feff}').unwrap_or(text);
     let normalized = text.replace("\r\n", "\n");
     let mut metadata = BTreeMap::new();
     if let Some(rest) = normalized.strip_prefix("+++\n") {
